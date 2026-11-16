@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """第十週投影片：每頁產生一份 HTML，再以 Chrome 無頭模式輸出 1600×900 的 PNG（2 倍解析度）。
 
-用法：python3 assets/week10-diagrams/slides/build.py [頁碼 ...]
+用法：python3 assets/week10-diagrams/slides/build.py [頁碼 ...]；加 figs 輸出網頁文章用的圖
 內容依 drafts/30-week10-slides.md。示意圖為虛構；實際畫面取自 assets/week10-shots/（開發中的工作台，含真實資料，不進 git，只供課堂投影）。
 配色、icon 與共用元件沿用第八、九週的 build.py。
 """
@@ -39,6 +39,7 @@ w8.ICONS.update({
 })
 
 SLIDES = {}
+FIG = False  # True 時輸出網頁文章用的圖，不含實際畫面
 SHOTS = HERE.parents[1] / "week10-shots"
 REAL = "開發中的工作台畫面，課堂投影用"
 FOOT = "第十週｜Agent 時代的知識工作"
@@ -170,7 +171,7 @@ def s6():
                 f'<div class="row" style="gap:2px;background:{BG};padding:4px 6px 0">{tb}</div><div class="row" style="justify-content:center;height:{h - 34}px">{ic(icon, 40, LINE)}</div></div>')
     main = (f'<div class="col" style="gap:6px"><span class="tag">主視窗</span><div class="row" style="gap:8px;padding:10px;border:2px solid {LINE};border-radius:14px;background:{BG};align-items:stretch">'
             f'<div class="col" style="gap:8px">{pane("多站", "wave", 430, 200, "b", ["多站", "時間軸"])}{pane("單站", "wave", 430, 180)}</div>'
-            f'<div class="col" style="gap:8px">{pane("測站", "pin", 230, 200, "", ["測站", "檢查"])}{pane("P file 定位", "list", 230, 180)}</div></div></div>')
+            f'<div class="col" style="gap:8px">{pane("測站", "pin", 230, 200, "", ["測站", "檢查"])}{pane("相位檔定位", "list", 230, 180)}</div></div></div>')
     second = (f'<div class="col" style="gap:6px"><span class="tag a">第二個視窗（另一個螢幕）</span><div class="row" style="padding:10px;border:2px dashed {ACCENT};border-radius:14px;background:{ACCENT_BG}">'
               f'{pane("地圖", "map" if "map" in w8.ICONS else "target", 300, 388, "a")}</div></div>')
     ops = [("layout", "分頁與分割", "拖曳標題合併成分頁，拖到邊緣分割成兩組"), ("monitor", "第二個視窗", "拖出視窗之外即移到另一個螢幕，主視窗不再保留原位"),
@@ -227,6 +228,9 @@ def s9():
     gap = (f'<div class="card b col" style="gap:6px;padding:14px 18px"><div class="t" style="font-size:24px">盤點才發現的落差</div>'
            f'<div style="font-size:21px;line-height:1.45">QC 的自動修正與重跑在併頁時一併移除。測試只驗證現有的程式能否執行，無法發現這類落差。</div>'
            f'<div class="s" style="font-size:20px">需求代號延後再做：需求仍在變動，現在寫進程式會拖慢探索</div></div>')
+    if FIG:
+        return (f'<div class="row" style="gap:24px;height:100%;align-items:stretch"><div class="col" style="gap:10px;width:760px;justify-content:center">{stack}</div>'
+                f'<div class="col" style="flex:1;gap:16px;justify-content:center">{src}{gap}</div></div>')
     return (f'<div class="row" style="gap:24px;height:100%;align-items:stretch"><div class="col" style="gap:6px;width:740px">{stack}{src}<div style="margin-top:10px">{gap}</div></div>'
             f'<div class="col" style="flex:1;gap:6px"><span class="tag b" style="align-self:flex-start">說明視窗</span>{crop("H-help.png", 440, 60, 950, 440, 690, 1600)}<div class="note">列出各情境與面板的核心目的，以及規則庫與來源表</div></div></div>')
 
@@ -253,7 +257,28 @@ SECTIONS = [("", "設計理念", "訪問帶來的條件，如何改變介面的�
 SEC_BEFORE = {3: 1, 5: 2, 8: 3}
 
 
+def figures():
+    """網頁文章用的圖：只留各頁的主體，不含標題、頁碼與實際畫面，輸出到 assets/week10-figs/。"""
+    global FIG
+    FIG = True
+    out = HERE.parents[1] / "week10-figs"
+    out.mkdir(exist_ok=True)
+    w8.TMP = HERE / ".html"
+    w8.TMP.mkdir(exist_ok=True)
+    for no in (2, 3, 4, 6, 8, 9, 10):
+        html = (f'<!doctype html><meta charset="utf-8"><style>{CSS}html,body{{width:1500px;height:665px;background:#fff}}.body{{left:20px;right:20px;top:20px;bottom:20px}}</style>'
+                f'<body><div class="body">{SLIDES[no][4]()}</div>')
+        src = w8.TMP / f"fig-{no:02d}.html"
+        src.write_text(html, encoding="utf-8")
+        w8.subprocess.run([w8.CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1.5",
+                           "--window-size=1500,665", f"--screenshot={out / f'w10-{no:02d}.png'}", src.as_uri()],
+                          check=True, capture_output=True, timeout=90)
+        print(f"w10-{no:02d}.png")
+
+
 def main():
+    if sys.argv[1:] == ["figs"]:
+        return figures()
     w8.TMP = HERE / ".html"
     w8.TMP.mkdir(exist_ok=True)
     want = [int(a) for a in sys.argv[1:]] or sorted(SLIDES)
