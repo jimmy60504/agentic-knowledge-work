@@ -288,7 +288,7 @@ def figures():
     out.mkdir(exist_ok=True)
     w8.TMP = HERE / ".html"
     w8.TMP.mkdir(exist_ok=True)
-    for no in (2, 3, 4, 6, 8, 9, 10):
+    for no in (2, 3, 4, 6, 8, 9, 10, 11):
         html = (f'<!doctype html><meta charset="utf-8"><style>{CSS}html,body{{width:1500px;height:665px;background:#fff}}.body{{left:20px;right:20px;top:20px;bottom:20px}}</style>'
                 f'<body><div class="body">{SLIDES[no][4]()}</div>')
         src = w8.TMP / f"fig-{no:02d}.html"
