@@ -15,6 +15,10 @@ _spec = importlib.util.spec_from_file_location("w9build", W9)
 w9 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(w9)
 w8 = w9.w8
+if not Path(w8.CHROME).exists():  # 沒有 Chrome 的電腦改用 Edge（同為 Chromium）
+    _edge = "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"
+    if Path(_edge).exists():
+        w8.CHROME = _edge
 
 INK, MUTED, LINE, BG, ACCENT, ACCENT_BG, BLUE, BLUE_BG = w8.INK, w8.MUTED, w8.LINE, w8.BG, w8.ACCENT, w8.ACCENT_BG, w8.BLUE, w8.BLUE_BG
 ACCENT_D, BLUE_D, GOOD = w8.ACCENT_D, w8.BLUE_D, w8.GOOD
@@ -117,7 +121,7 @@ def s2():
 # ---------------- 第 3 頁
 @slide(3, "principle", "設計理念", "操作習慣沿用，版面重新設計", "按鍵是長年的習慣，版面看一次就能理解")
 def s3():
-    keep = [("keyboard", "按鍵與滑鼠"), ("palette", "P、S 與測站的配色"), ("file", "檔案格式"), ("list", "流程的順序")]
+    keep = [("keyboard", "按鍵與滑鼠"), ("palette", "P、S 與測站的配色"), ("file", "檔案格式"), ("list", "流程的順序"), ("wave", "濾波的選項")]
     new = [("layout", "面板的排列"), ("grid", "各階段的版面"), ("eye", "資訊呈現的方式"), ("monitor", "多螢幕")]
 
     def col(kind, title, icon, items, cost):
@@ -157,7 +161,7 @@ def s5():
     cells = "".join(f'<div class="col" style="gap:8px;flex:1"><div class="row" style="gap:10px"><span class="tag b">{t}</span><span class="note">{d}</span></div>{img(n, 470)}</div>' for n, t, d in shots)
     return (f'<div class="col" style="gap:14px;height:100%"><div class="row" style="gap:20px;align-items:flex-start">{cells}</div>'
             f'<div class="row" style="gap:20px;margin-top:6px">{crop("L4-event.png", 0, 210, 230, 340, 150)}{crop("C-calendar.png", 230, 200, 340, 320, 215)}'
-            f'<div class="col" style="gap:8px"><div class="t" style="font-size:26px">選取與範圍</div><div class="s">第一版的路徑列只寫出選了什麼，感受不到層級。<br>修正為框出目前的層級，各層改用那一層的單位：連續波形一格一個檔，日層級左欄換成當天的清單。</div></div></div>'
+            f'<div class="col" style="gap:8px"><div class="t" style="font-size:26px">時間窗層級：挑波池與候選事件</div><div class="s">挑波池一站一行，P、S 可以分開刪除；點選候選事件，多站波形平移並標出到時。<br>候選事件改為模型挑選的檢查清單，經人檢查之後才算數。</div></div></div>'
             f'<div class="note" style="margin-top:auto">{REAL}</div></div>')
 
 
@@ -209,7 +213,7 @@ def s8():
     no = (f'<div class="card a col" style="gap:10px;padding:18px 22px"><div class="row" style="gap:12px">{ic("cursor", 34, ACCENT_D)}<span class="t">指令</span><span class="s" style="font-size:21px;color:{INK}">按鈕放在作用的對象所在的面板</span></div>'
           f'<div class="row" style="gap:10px;align-items:stretch">{mc}</div></div>')
     conv = (f'<div class="row" style="gap:18px;margin-top:4px"><div class="big" style="color:{MUTED}">14</div>{arrow(46, ACCENT_D)}<div class="big" style="color:{ACCENT_D}">10</div>'
-            f'<div class="s" style="font-size:21px">面板收斂的提案：自動挑波拆成挑波與關聯兩個指令，相位檔定位與檢查合成一個面板。<br>放在同一處不算整合，只有同一份資料、同一種操作才合併。尚未定案。</div></div>')
+            f'<div class="s" style="font-size:21px;color:{INK}"><b>已完成：</b>檔案狀態拆進測站與路徑列、自動挑波改為多站的按鈕、相位檔定位與檢查合成「相位檔」面板。<br><span style="color:{MUTED}"><b>尚待決定：</b>關聯另成指令、測站表移到工具區、指令的登記表。放在同一處不算整合。</span></div></div>')
     return (f'<div class="col" style="gap:16px;height:100%"><div class="row" style="gap:22px;align-items:center">{q}'
             f'<div class="col" style="gap:10px;flex:1"><div class="row" style="gap:12px"><span class="tag b">需要</span>{arrow(30)}<div style="flex:1">{yes}</div></div>'
             f'<div class="row" style="gap:12px"><span class="tag a">不需要</span>{arrow(30)}<div style="flex:1">{no}</div></div></div></div>{conv}</div>')
@@ -236,19 +240,38 @@ def s9():
 
 
 # ---------------- 第 10 頁
-@slide(10, "closing", "結語", "討論", "意圖與取捨由人提出，agent 在共同的結構之內大量修改")
+@slide(10, "folder", "整理與收斂", "以資料夾為單位", "概念變得繁雜時，退回較簡單的模型")
+def s10():
+    old = ["使用者", "長期專案", "專案清單", "伺服器上的個人設定", "本機資料庫（正本）"]
+    ol = "".join(f'<div style="font-size:23px;padding:7px 14px;border:1.5px solid {LINE};border-radius:8px;background:#fff;color:{MUTED};text-decoration:line-through">{t}</div>' for t in old)
+    left = (f'<div class="card col" style="width:330px;gap:10px;padding:18px 20px"><span class="tag">改版前</span>{ol}'
+            f'<div class="s" style="font-size:19px;margin-top:4px">功能逐項累加，資料夾本身帶不走</div></div>')
+    tree = [(0, "folder", "輸出資料夾", "開啟的就是它"), (1, "folder", "_workbench/", "工作台的設定與紀錄"), (2, "file", "folder.json", "讀取來源、輸出的排法"),
+            (2, "user", "users/", "每個人一份個人設定"), (2, "list", "records/", "每個時間窗一份紀錄，含修改歷史"), (2, "lock", "locks/", "正在編輯的時間窗"),
+            (1, "folder", "2026/SEP/0901/", "相位檔與目錄，與原本相同")]
+    tl = "".join(f'<div class="row" style="gap:10px;padding:5px 0 5px {d * 34}px">{ic(i, 26, ACCENT_D if d else BLUE_D)}<span style="font-size:23px;font-weight:700;font-family:monospace">{t}</span><span style="font-size:19px;color:{MUTED}">{x}</span></div>' for d, i, t, x in tree)
+    right = f'<div class="card b col" style="flex:1;padding:16px 22px"><span class="tag b" style="align-self:flex-start;margin-bottom:6px">改版後</span>{tl}</div>'
+    layers = [("預設", "程式內建"), ("這台電腦", "路徑、定位服務、禁止寫入的位置"), ("資料夾", "讀取來源、輸出的排法"), ("個人", "偏好、版面、濾波組合")]
+    ll = arrow(26, MUTED).join(f'<div class="card col" style="flex:1;gap:2px;padding:10px 14px"><div style="font-size:23px;font-weight:700">{t}</div><div style="font-size:18px;color:{MUTED}">{d}</div></div>' for t, d in layers)
+    return (f'<div class="col" style="gap:16px;height:100%"><div class="row" style="gap:20px;align-items:stretch">{left}<div class="row">{arrow(44, ACCENT_D)}</div>{right}</div>'
+            f'<div class="row" style="gap:10px;align-items:center"><span class="tag a">設定四層</span>{ll}</div>'
+            f'<div class="note">後面的蓋過前面的；資料夾不能覆寫屬於這台電腦的設定。複製資料夾即可換一台電腦接手</div></div>')
+
+
+# ---------------- 第 11 頁
+@slide(11, "closing", "結語", "討論", "意圖與取捨由人提出，agent 在共同的結構之內大量修改")
 def s10():
     steps = [("pencil", "先寫草稿", "記下由誰提出、哪一天決定"), ("grid", "先重構再合併", "元件、層級、圖層各登記一次"),
              ("check", "每一步都驗證", "測試、實際操作、交叉審查"), ("search", "回頭盤點需求", "找出測試無法發現的落差")]
     chain = arrow(30, ACCENT_D).join(f'<div class="card col" style="width:300px;gap:6px;padding:14px 16px">{ic(i, 32, BLUE_D)}<div style="font-size:24px;font-weight:700">{t}</div><div style="font-size:19px;color:{MUTED}">{d}</div></div>' for i, t, d in steps)
-    hu = ["切換時沒有中斷的感覺", "操作習慣沿用，版面重新設計", "時間窗與事件分成兩層", "放在同一處不算整合", "需求代號延後再做"]
+    hu = ["切換時沒有中斷的感覺", "操作習慣沿用，版面重新設計", "時間窗與事件分成兩層", "放在同一處不算整合", "需求代號延後再做", "不再管理使用者與專案"]
     hl = "".join(f'<div class="row" style="gap:10px;font-size:23px;font-weight:600;padding:5px 0">{ic("user", 24, ACCENT_D)}{t}</div>' for t in hu)
-    qs = ["同仁提出的習慣，哪些適合做成預設，哪些留給個人判斷？", "面板收斂的提案是否合理？", "自己的工作中，有沒有分成好幾個步驟、其實可以在同一處完成的事？"]
+    qs = ["同仁提出的習慣，哪些適合做成預設，哪些留給個人判斷？", "尚未收斂的面板與指令該如何處理？", "自己的工作中，有沒有分成好幾個步驟、其實可以在同一處完成的事？"]
     ql = "".join(f'<div class="row" style="gap:10px;font-size:22px;padding:5px 0;align-items:flex-start">{ic("help", 24, BLUE_D)}{t}</div>' for t in qs)
     return (f'<div class="col" style="gap:20px;height:100%"><div class="row" style="gap:10px">{chain}</div>'
             f'<div class="row" style="gap:22px;flex:1;align-items:stretch"><div class="card a col" style="flex:1;padding:18px 22px"><div class="t" style="margin-bottom:6px">由人提出的取捨</div>{hl}</div>'
             f'<div class="card b col" style="flex:1;padding:18px 22px"><div class="t" style="margin-bottom:6px">討論</div>{ql}</div></div>'
-            f'<div class="note">本週約兩百個 commit，七成在最後兩天</div></div>')
+            f'<div class="note">11/11 至上課前共 263 個 commit，11/15 起的三天約占七成五</div></div>')
 
 
 SECTIONS = [("", "設計理念", "訪問帶來的條件，如何改變介面的原則", "bulb"),
