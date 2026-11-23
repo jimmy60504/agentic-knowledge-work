@@ -35,6 +35,7 @@ w8.ICONS.update({
 })
 
 SLIDES = {}
+FIG = False  # True 時輸出網頁文章用的圖，不含實際畫面
 SHOTS = HERE.parents[1] / "week11-shots"
 REAL = "開發中的工作台畫面（app 0.261124.1），課堂投影用"
 FOOT = "第十一週｜Agent 時代的知識工作"
@@ -234,6 +235,8 @@ def s9():
             f'<div class="note">「沒有收斂即退回」與退回的模型為先行決定，規則庫待開會定案</div></div>')
     folder = (f'<div class="card col" style="gap:4px;padding:12px 18px"><div class="row" style="gap:10px;font-size:22px;font-weight:700">{ic("folder", 26, ACCENT_D)}直接開啟下載的資料夾</div>'
               f'<div style="font-size:20px;color:{MUTED}">資料夾本身為讀取來源，輸出寫到其中的子資料夾，原檔一律保留</div></div>')
+    if FIG:
+        return f'<div class="row" style="gap:24px;height:100%;align-items:flex-start">{chart}<div class="col" style="gap:12px;flex:1">{flow}{folder}</div></div>'
     shot_ = marked(crop("pick-bad.png", 1056, 520, 544, 380, 600), [(8, 7), (50, 82)], 600)
     return (f'<div class="row" style="gap:24px;height:100%;align-items:flex-start"><div class="col" style="gap:12px;width:780px">{chart}{flow}{folder}</div>'
             f'<div class="col" style="gap:6px"><div class="row" style="gap:10px"><span class="tag b">相位檔面板</span><span class="note">① 模型　② 退回的原因</span></div>{shot_}{realnote()}</div></div>')
@@ -301,7 +304,30 @@ SECTIONS = [("一", "以核心問題檢視功能與情境", "每個功能都應�
             ("四", "回報、更新與資安", "試用的問題要回得來，修正要送得到", "shield")]
 
 
+def figures():
+    """網頁文章用的圖：只留各頁的主體，不含標題、頁碼與實際畫面，輸出到 assets/week11-figs/。"""
+    global FIG
+    FIG = True
+    out = HERE.parents[1] / "week11-figs"
+    out.mkdir(exist_ok=True)
+    w8.TMP = HERE / ".html"
+    w8.TMP.mkdir(exist_ok=True)
+    for no in (2, 3, 5, 7, 9, 10, 11, 12):
+        if no == 10:   # 第 10 頁左半為實際畫面，文章只用右半的更新流程
+            continue
+        html = (f'<!doctype html><meta charset="utf-8"><style>{CSS}html,body{{width:1500px;height:665px;background:#fff}}.body{{left:20px;right:20px;top:20px;bottom:20px}}</style>'
+                f'<body><div class="body">{SLIDES[no][4]()}</div>')
+        src = w8.TMP / f"fig-{no:02d}.html"
+        src.write_text(html, encoding="utf-8")
+        w8.subprocess.run([w8.CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1.5",
+                           "--window-size=1500,665", f"--screenshot={out / f'w11-{no:02d}.png'}", src.as_uri()],
+                          check=True, capture_output=True, timeout=90)
+        print(f"w11-{no:02d}.png")
+
+
 def main():
+    if sys.argv[1:] == ["figs"]:
+        return figures()
     w8.TMP = HERE / ".html"
     w8.TMP.mkdir(exist_ok=True)
     want = [int(a) for a in sys.argv[1:]] or sorted(SLIDES)
