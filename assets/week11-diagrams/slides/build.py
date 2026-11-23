@@ -104,7 +104,7 @@ def s2():
     qs = [("target", "1", "功能與情境是否必要", "以核心問題檢視，合併重複的情境"),
           ("user", "2", "建議與決定如何區分", "模型的挑選、QC 的通過，由人確認"),
           ("book", "3", "如何學會操作、回報問題", "教學、預設值、回報與使用紀錄"),
-          ("shield", "4", "修正如何安全送達", "線上更新與依架構規劃資安")]
+          ("shield", "4", "修正如何安全送達", "線上更新" if FIG else "線上更新與依架構規劃資安")]
     rows = "".join(f'<div class="card row" style="gap:18px;padding:16px 22px"><span style="font-size:40px;font-weight:700;color:{ACCENT};width:48px">{n}</span>{ic(i, 40, BLUE_D)}'
                    f'<div><div class="t">{t}</div><div class="s" style="font-size:22px">{d}</div></div></div>' for i, n, t, d in qs)
     return f'<div class="row" style="gap:30px;height:100%;align-items:stretch">{left}<div class="col" style="flex:1;gap:12px;justify-content:center">{rows}</div></div>'
@@ -283,9 +283,9 @@ def s11():
 # ---------------- 第 12 頁
 @slide(12, "closing", "結語", "討論", "意圖與取捨由人提出，agent 實作、測試並實際走過流程")
 def s12():
-    hu = ["以核心問題檢視功能與情境", "模型的機率不能作為理由", "QC 通過才能入庫，不自動通過", "程式不判斷相位", "教學依工作撰寫，先修正再寫", "退回一維的條件與模型", "使用紀錄預設關閉", "哪一項風險暫不處理"]
+    hu = ["以核心問題檢視功能與情境", "模型的機率不能作為理由", "QC 通過才能入庫，不自動通過", "程式不判斷相位", "教學依工作撰寫，先修正再寫", "退回一維的條件與模型", "使用紀錄預設關閉"] + ([] if FIG else ["哪一項風險暫不處理"])
     hl = "".join(f'<div class="row" style="gap:10px;font-size:22px;font-weight:600;padding:3px 0">{ic("user", 22, ACCENT_D)}{t}</div>' for t in hu)
-    ag = ["檢查清單、輔助挑波、情境的合併", "推算原檔的模型，實測未收斂的事件", "依步驟實際操作，以程式產生截圖", "簽章、加密與發布前的掃描", "列出攻擊面、補強缺口、查證授權"]
+    ag = ["檢查清單、輔助挑波、情境的合併", "推算原檔的模型，實測未收斂的事件", "依步驟實際操作，以程式產生截圖", ("簽章與加密的發布流程" if FIG else "簽章、加密與發布前的掃描")] + ([] if FIG else ["列出攻擊面、補強缺口、查證授權"])
     al = "".join(f'<div class="row" style="gap:10px;font-size:22px;padding:3px 0">{ic("bot", 22, BLUE_D)}{t}</div>' for t in ag)
     qs = ["自己的工作中，每個步驟的核心問題是什麼？", "哪些「沒有問題就自動通過」的環節，出了問題找得到負責的人？", "工作交給他人使用之前，需要先準備哪些事？"]
     ql = "".join(f'<div class="row" style="gap:10px;font-size:22px;padding:4px 0;align-items:flex-start">{ic("help", 24, ACCENT_D)}{t}</div>' for t in qs)
@@ -312,7 +312,7 @@ def figures():
     out.mkdir(exist_ok=True)
     w8.TMP = HERE / ".html"
     w8.TMP.mkdir(exist_ok=True)
-    for no in (2, 3, 5, 7, 9, 10, 11, 12):
+    for no in (2, 3, 5, 7, 9, 12):   # 第 11 頁（資安）不公開（使用者 11-24）
         if no == 10:   # 第 10 頁左半為實際畫面，文章只用右半的更新流程
             continue
         html = (f'<!doctype html><meta charset="utf-8"><style>{CSS}html,body{{width:1500px;height:665px;background:#fff}}.body{{left:20px;right:20px;top:20px;bottom:20px}}</style>'
