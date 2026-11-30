@@ -30,6 +30,7 @@ w8.ICONS.update({
 })
 
 SLIDES = {}
+FIG = False  # True 時輸出網頁文章用的圖，不含實際畫面
 SHOTS = HERE.parents[1] / "week12-shots"
 REAL = "開發中的工作台畫面（app 0.261130.1），課堂投影用"
 FOOT = "第十二週｜Agent 時代的知識工作"
@@ -137,7 +138,7 @@ def s4():
           f'<div style="font-size:20px;line-height:1.5">資料庫記錄格式的版本；舊版遇到較新的格式只讀不寫，左下角標出「資料只能看」</div></div>')
     return (f'<div class="row" style="gap:30px;height:100%;align-items:flex-start">'
             f'<div class="col" style="gap:14px;flex:1"><span class="tag b" style="align-self:flex-start">程式</span>{a}{found}</div>'
-            f'<div class="col" style="gap:14px;flex:1"><span class="tag a" style="align-self:flex-start">資料（使用者提出）</span>{b}{ro}</div></div>')
+            f'<div class="col" style="gap:14px;flex:1"><span class="tag a" style="align-self:flex-start">資料（{"開發者" if FIG else "使用者"}提出）</span>{b}{ro}</div></div>')
 
 
 # ---------------- 第 5 頁
@@ -166,7 +167,7 @@ def s6():
     adj = (f'<div class="card b col" style="gap:6px;padding:14px 18px"><div style="font-size:22px;font-weight:700">個別調整：按 ✎</div>'
            f'{bullets(["約 40 個取色器 → 依角色挑選色系", "候選色系事先排除與原檔相近的色相", "強度三級：原色、柔和、較柔和（與白色混合，只變淡）"], "check", GOOD, 19)}</div>')
     return (f'<div class="row" style="gap:24px;height:100%;align-items:flex-start"><div class="col" style="gap:12px;width:880px">{tr}</div>'
-            f'<div class="col" style="flex:1;gap:12px">{pal}{realnote()}{adj}</div></div>')
+            f'<div class="col" style="flex:1;gap:12px">{"" if FIG else pal + realnote()}{adj}</div></div>')
 
 
 # ---------------- 第 7 頁
@@ -211,7 +212,7 @@ def s8():
 def s9():
     q = (f'<div class="card a col" style="gap:6px;padding:16px 20px"><div class="row" style="gap:10px;font-size:23px;font-weight:700">{ic("chat", 28, ACCENT_D)}同仁的提問</div>'
          f'<div style="font-size:21px;line-height:1.5">沒有每日的時間窗清單、也沒有相位檔，能否直接從連續波形開始切事件？</div>'
-         f'<div class="note">使用者原本認為：教學沒有寫清楚</div></div>')
+         f'<div class="note">{"開發者" if FIG else "使用者"}原本認為：教學沒有寫清楚</div></div>')
     steps = (f'<div class="row" style="gap:8px">{step("folder", "開啟空資料夾", "只設定連續波形的來源", "", 200)}{arrow(26)}{step("check", "列出日期", "沒有問題", "", 180)}{arrow(26)}'
              f'{step("cross", "選了日期", "只提示「尚未打開時間窗」", "a", 220)}</div>')
     lv = ["專案", "日", "連續波形", "時間窗", "事件"]
@@ -290,7 +291,28 @@ SECTIONS = [("一", "讓修正可以退回", "更新附說明，舊版可以取�
 SEC_AT = {3: 1, 5: 2, 8: 3, 9: 4}   # 段落頁放在這一頁之前
 
 
+def figures():
+    """網頁文章用的圖：只留各頁的主體，不含標題、頁碼與實際畫面，輸出到 assets/week12-figs/。"""
+    global FIG
+    FIG = True
+    out = HERE.parents[1] / "week12-figs"
+    out.mkdir(exist_ok=True)
+    w8.TMP = HERE / ".html"
+    w8.TMP.mkdir(exist_ok=True)
+    for no in (2, 4, 6, 8, 9, 13):   # 其餘各頁含實際畫面，不放進文章
+        html = (f'<!doctype html><meta charset="utf-8"><style>{CSS}html,body{{width:1500px;height:665px;background:#fff}}.body{{left:20px;right:20px;top:20px;bottom:20px}}</style>'
+                f'<body><div class="body">{SLIDES[no][4]()}</div>')
+        src = w8.TMP / f"fig-{no:02d}.html"
+        src.write_text(html, encoding="utf-8")
+        w8.subprocess.run([w8.CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1.5",
+                           "--window-size=1500,665", f"--screenshot={out / f'w12-{no:02d}.png'}", src.as_uri()],
+                          check=True, capture_output=True, timeout=90)
+        print(f"w12-{no:02d}.png")
+
+
 def main():
+    if sys.argv[1:] == ["figs"]:
+        return figures()
     w8.TMP = HERE / ".html"
     w8.TMP.mkdir(exist_ok=True)
     want = [int(a) for a in sys.argv[1:]] or sorted(SLIDES)
