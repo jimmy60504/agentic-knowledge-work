@@ -15,6 +15,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TMP = HERE / ".html"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+if not Path(CHROME).exists() and Path("/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge").exists():  # 沒有 Chrome 的電腦改用 Edge
+    CHROME = "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"
 INK, MUTED, LINE, BG, ACCENT, ACCENT_BG, BLUE, BLUE_BG = "#2A2623", "#6B6560", "#D8D2C9", "#F5F2EC", "#BE8979", "#F6E9E4", "#5F7F95", "#E8EFF3"
 ACCENT_D, BLUE_D, GOOD = "#A5604B", "#44657B", "#5E8467"
 
@@ -554,7 +556,7 @@ def s1():
     chain = arrow(44).join(f'<div class="row" style="gap:10px;font-size:28px;font-weight:600">{ic(i, 36, ACCENT_D)}{t}</div>' for i, t in items)
     return (f'<div class="abs" style="left:-70px;top:330px;opacity:.55">{w}</div>'
             f'<div class="abs" style="left:0;top:-30px"><div style="font-size:26px;color:{ACCENT_D};font-weight:600">第八週｜Agent 時代的知識工作</div>'
-            f'<div style="font-size:84px;font-weight:700;line-height:1.25;margin-top:14px">定位工作的翻新設計</div>'
+            f'<div style="font-size:84px;font-weight:700;line-height:1.25;margin-top:14px">舊專案實戰：<br>定位工作的翻新設計</div>'
             f'<div style="font-size:32px;color:{MUTED};margin-top:12px">切事件、挑波與檢查合併為一個系統的設計方向</div></div>'
             f'<div class="abs row" style="left:0;bottom:30px;gap:18px">{chain}</div>')
 

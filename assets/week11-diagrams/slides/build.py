@@ -88,7 +88,7 @@ def s1():
     chain = arrow(30).join(f'<div class="row" style="gap:8px;font-size:28px;font-weight:600">{ic(i, 34, BLUE_D)}{t}</div>' for i, t in four)
     return (f'<div class="abs" style="left:-70px;top:360px;opacity:.45">{w}</div>'
             f'<div class="abs" style="left:0;top:-20px"><div style="font-size:26px;color:{ACCENT_D};font-weight:600">{FOOT}</div>'
-            f'<div style="font-size:84px;font-weight:700;line-height:1.25;margin-top:14px">交付試用前的準備</div>'
+            f'<div style="font-size:84px;font-weight:700;line-height:1.25;margin-top:14px">DevOps 與 CI/CD：<br>交付試用前的準備</div>'
             f'<div style="font-size:32px;color:{MUTED};margin-top:12px">介面已經整併，交給同仁之前還要完成的事</div></div>'
             f'<div class="abs row" style="left:0;bottom:30px;gap:14px">{chain}</div>')
 

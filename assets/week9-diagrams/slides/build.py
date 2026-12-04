@@ -70,7 +70,7 @@ def s1():
     chain = arrow(44).join(f'<div class="row" style="gap:10px;font-size:28px;font-weight:600">{ic(i, 36, BLUE_D)}{t}</div>' for i, t in items)
     return (f'<div class="abs" style="left:-70px;top:330px;opacity:.5">{w}</div>'
             f'<div class="abs" style="left:0;top:-30px"><div style="font-size:26px;color:{ACCENT_D};font-weight:600">第九週｜Agent 時代的知識工作</div>'
-            f'<div style="font-size:84px;font-weight:700;line-height:1.25;margin-top:14px">自動挑波的導入與重新評估</div>'
+            f'<div style="font-size:84px;font-weight:700;line-height:1.25;margin-top:14px">可觀測性工程：<br>自動挑波的導入與重新評估</div>'
             f'<div style="font-size:32px;color:{MUTED};margin-top:12px">以一週的實際開發，說明 AI 的導入如何從工具走到業務目標的重新檢視</div></div>'
             f'<div class="abs row" style="left:0;bottom:30px;gap:18px">{chain}</div>')
 

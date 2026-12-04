@@ -80,7 +80,7 @@ def s1():
     chain = arrow(30).join(f'<div class="row" style="gap:8px;font-size:28px;font-weight:600">{ic(i, 34, BLUE_D)}{t}</div>' for i, t in four)
     return (f'<div class="abs" style="left:-70px;top:360px;opacity:.45">{w}</div>'
             f'<div class="abs" style="left:0;top:-20px"><div style="font-size:26px;color:{ACCENT_D};font-weight:600">{FOOT}</div>'
-            f'<div style="font-size:84px;font-weight:700;line-height:1.25;margin-top:14px">試用意見的處理</div>'
+            f'<div style="font-size:84px;font-weight:700;line-height:1.25;margin-top:14px">版本控制與維運：<br>試用意見的處理</div>'
             f'<div style="font-size:32px;color:{MUTED};margin-top:12px">同仁實際試用之後，意見如何整理、確認與處理</div></div>'
             f'<div class="abs row" style="left:0;bottom:30px;gap:14px">{chain}</div>')
 

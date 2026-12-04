@@ -96,7 +96,7 @@ def s1():
     chain = arrow(30).join(f'<div class="row" style="gap:8px;font-size:26px;font-weight:600">{ic(i, 32, BLUE_D)}{t}</div>' for i, t, _ in LEVELS)
     return (f'<div class="abs" style="left:-70px;top:360px;opacity:.45">{w}</div>'
             f'<div class="abs" style="left:0;top:-20px"><div style="font-size:26px;color:{ACCENT_D};font-weight:600">{FOOT}</div>'
-            f'<div style="font-size:84px;font-weight:700;line-height:1.25;margin-top:14px">工作台的整合與重構</div>'
+            f'<div style="font-size:84px;font-weight:700;line-height:1.25;margin-top:14px">重構、除錯與優化：<br>工作台的整合</div>'
             f'<div style="font-size:32px;color:{MUTED};margin-top:12px">各步驟原本各自一頁，本週併成同一個工作台</div></div>'
             f'<div class="abs row" style="left:0;bottom:30px;gap:14px">{chain}</div>')
 
