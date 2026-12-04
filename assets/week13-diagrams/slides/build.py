@@ -451,7 +451,29 @@ SECTIONS = [("一", "找回設計意圖", "知識庫、決策紀錄，以及以�
 SEC_AT = {3: 1, 7: 2, 12: 3, 17: 4, 20: 5}   # 段落頁放在這一頁之前
 
 
+FIG_PAGES = (2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)
+
+
+def figures():
+    """網頁文章用的圖：只留各頁的主體，不含標題與頁碼，輸出到 assets/week13-figs/。"""
+    out = HERE.parents[1] / "week13-figs"
+    out.mkdir(exist_ok=True)
+    w8.TMP = HERE / ".html"
+    w8.TMP.mkdir(exist_ok=True)
+    for no in FIG_PAGES:
+        html = (f'<!doctype html><meta charset="utf-8"><style>{CSS}html,body{{width:1500px;height:665px;background:#fff}}.body{{left:20px;right:20px;top:20px;bottom:20px}}</style>'
+                f'<body><div class="body">{SLIDES[no][4]()}</div>')
+        src = w8.TMP / f"fig-{no:02d}.html"
+        src.write_text(html, encoding="utf-8")
+        w8.subprocess.run([w8.CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1.5",
+                           "--window-size=1500,665", f"--screenshot={out / f'w13-{no:02d}.png'}", src.as_uri()],
+                          check=True, capture_output=True, timeout=90)
+        print(f"w13-{no:02d}.png")
+
+
 def main():
+    if sys.argv[1:] == ["figs"]:
+        return figures()
     w8.TMP = HERE / ".html"
     w8.TMP.mkdir(exist_ok=True)
     want = [int(a) for a in sys.argv[1:]] or sorted(SLIDES)
