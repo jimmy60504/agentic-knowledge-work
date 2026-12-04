@@ -1,5 +1,5 @@
 ---
-title: "Agent 時代的知識工作"
+title: "Agentic 開發與維運"
 subtitle: "把工作交給 agent 之前，先弄清楚這件事該做成什麼樣子"
 page-layout: full
 toc: false

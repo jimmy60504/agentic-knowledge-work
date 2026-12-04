@@ -1,6 +1,6 @@
 ---
 title: "Harness 技巧與資安觀念：Agent 的介入方式"
-subtitle: "第四週 4-1｜Agent 時代的知識工作"
+subtitle: "第四週 4-1｜Agentic 開發與維運"
 description: "從研究工作流程出發，說明模型、執行框架與工具如何配合，再比較對話、交辦、製作工具、結構化判斷、流程指派 Agent 與 Agent 管理流程六種介入方式。"
 author: "黃俊銘"
 institute: "藍震有限公司"

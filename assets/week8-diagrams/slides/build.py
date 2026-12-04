@@ -555,7 +555,7 @@ def s1():
     items = [("scissors", "切事件"), ("wave", "挑波"), ("pin", "定位"), ("shield", "QC")]
     chain = arrow(44).join(f'<div class="row" style="gap:10px;font-size:28px;font-weight:600">{ic(i, 36, ACCENT_D)}{t}</div>' for i, t in items)
     return (f'<div class="abs" style="left:-70px;top:330px;opacity:.55">{w}</div>'
-            f'<div class="abs" style="left:0;top:-30px"><div style="font-size:26px;color:{ACCENT_D};font-weight:600">第八週｜Agent 時代的知識工作</div>'
+            f'<div class="abs" style="left:0;top:-30px"><div style="font-size:26px;color:{ACCENT_D};font-weight:600">第八週｜Agentic 開發與維運</div>'
             f'<div style="font-size:84px;font-weight:700;line-height:1.25;margin-top:14px">舊專案實戰：<br>定位工作的翻新設計</div>'
             f'<div style="font-size:32px;color:{MUTED};margin-top:12px">切事件、挑波與檢查合併為一個系統的設計方向</div></div>'
             f'<div class="abs row" style="left:0;bottom:30px;gap:18px">{chain}</div>')
@@ -914,7 +914,7 @@ def main():
         name, sec, title, msg, fn = SLIDES[no]
         head = f'<div class="sec">{sec}</div><h1>{title}</h1><div class="msg">{msg}</div>' if title else ""
         html = (f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><body>{head}'
-                f'<div class="body">{fn()}</div><div class="foot"><span>第八週｜Agent 時代的知識工作</span><span>{sorted(SLIDES).index(no) + 1}</span></div>')
+                f'<div class="body">{fn()}</div><div class="foot"><span>第八週｜Agentic 開發與維運</span><span>{sorted(SLIDES).index(no) + 1}</span></div>')
         src = TMP / f"w8-{no:02d}.html"
         src.write_text(html, encoding="utf-8")
         out = HERE / f"w8-{no:02d}-{name}.png"

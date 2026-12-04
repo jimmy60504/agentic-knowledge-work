@@ -32,7 +32,7 @@ w8.ICONS.update({
 })
 
 SLIDES = {}
-FOOT = "第十三週｜Agent 時代的知識工作"
+FOOT = "第十三週｜Agentic 開發與維運"
 TITLE = "舊專案實戰：預警系統的測試、重構與容器化"
 
 

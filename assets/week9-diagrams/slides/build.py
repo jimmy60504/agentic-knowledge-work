@@ -69,7 +69,7 @@ def s1():
     items = [("bot", "AI 掃描"), ("scissors", "切事件審核"), ("pin", "定位補齊"), ("shield", "治理")]
     chain = arrow(44).join(f'<div class="row" style="gap:10px;font-size:28px;font-weight:600">{ic(i, 36, BLUE_D)}{t}</div>' for i, t in items)
     return (f'<div class="abs" style="left:-70px;top:330px;opacity:.5">{w}</div>'
-            f'<div class="abs" style="left:0;top:-30px"><div style="font-size:26px;color:{ACCENT_D};font-weight:600">第九週｜Agent 時代的知識工作</div>'
+            f'<div class="abs" style="left:0;top:-30px"><div style="font-size:26px;color:{ACCENT_D};font-weight:600">第九週｜Agentic 開發與維運</div>'
             f'<div style="font-size:84px;font-weight:700;line-height:1.25;margin-top:14px">可觀測性工程：<br>自動挑波的導入與重新評估</div>'
             f'<div style="font-size:32px;color:{MUTED};margin-top:12px">以一週的實際開發，說明 AI 的導入如何從工具走到業務目標的重新檢視</div></div>'
             f'<div class="abs row" style="left:0;bottom:30px;gap:18px">{chain}</div>')
@@ -501,7 +501,7 @@ def main():
         name, sec, title, msg, fn = SLIDES[no]
         head = f'<div class="sec">{sec}</div><h1>{title}</h1><div class="msg">{msg}</div>' if title else ""
         html = (f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><body>{head}'
-                f'<div class="body">{fn()}</div><div class="foot"><span>第九週｜Agent 時代的知識工作</span><span>{no}</span></div>')
+                f'<div class="body">{fn()}</div><div class="foot"><span>第九週｜Agentic 開發與維運</span><span>{no}</span></div>')
         src = w8.TMP / f"w9-{no:02d}.html"
         src.write_text(html, encoding="utf-8")
         out = HERE / f"w9-{no:02d}-{name}.png"

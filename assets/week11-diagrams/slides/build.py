@@ -38,7 +38,7 @@ SLIDES = {}
 FIG = False  # True 時輸出網頁文章用的圖，不含實際畫面
 SHOTS = HERE.parents[1] / "week11-shots"
 REAL = "開發中的工作台畫面（app 0.261124.1），課堂投影用"
-FOOT = "第十一週｜Agent 時代的知識工作"
+FOOT = "第十一週｜Agentic 開發與維運"
 
 
 def slide(no, name, sec, title, msg):

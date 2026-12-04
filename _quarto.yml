@@ -25,7 +25,7 @@ language:
   back-to-top: "回到頁首"
 
 website:
-  title: "Agent 時代的知識工作"
+  title: "Agentic 開發與維運"
   favicon: assets/site/favicon.png
   site-url: "https://jimmy60504.github.io/agentic-knowledge-work/"
   navbar:
@@ -43,7 +43,7 @@ website:
         href: "https://github.com/jimmy60504/agentic-knowledge-work"
         aria-label: GitHub
   page-footer:
-    left: "Agent 時代的知識工作"
+    left: "Agentic 開發與維運"
     right: "以 Quarto 產生課程教材"
   search: false
 

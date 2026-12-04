@@ -1,4 +1,6 @@
-# Agent 時代的知識工作
+# Agentic 開發與維運
+
+> 2026-12-04 起課程名稱由「Agent 時代的知識工作」改為「Agentic 開發與維運」，與委託的規格一致；原本的「Agentic 開發與維運」課程 repo（agentic-curriculum-notes）同日下線並封存。repo 名稱與網址不變。
 
 這個 repo 同時保存課程整理筆記與正式授課教材，也是課程自己的示範專案：
 它就是用課程教的流程（AGENTS.md ＋ 知識庫 ＋ 工作紀錄）長出來的。
