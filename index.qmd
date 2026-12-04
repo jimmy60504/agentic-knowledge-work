@@ -77,5 +77,5 @@ toc: false
 | 11/17<br>09:00–16:30<br>B207 會議室 | [重構、除錯與優化：工作台的整合](lessons/10-workbench-integration.html)<br>[把切事件、AI 掃描、定位、事件總覽與 QC 併成同一個工作台：訪問帶來的條件如何改變介面的原則，以一條層級取代模組的邊界，並在大幅修改之後回頭盤點需求]{.desc} | [開啟投影片](https://1drv.ms/p/c/02708679a802899d/IQCIsNDBNRx3QKnV_WIES5XjAWYq8uzHXADrL3uE9Hmss7w?e=tSZGAE) |
 | 11/24<br>11:00–14:00<br>一樓會議室 | [DevOps 與 CI/CD：交付試用前的準備](lessons/11-before-trial-handover.html)<br>[接續工作台的整合：交給同仁試用之前，以核心問題檢視功能與情境，把程式的建議與人的決定分開記錄，依實際作業調整教學與預設值，並讓修正安全地送達]{.desc} | [開啟投影片](https://1drv.ms/p/c/02708679a802899d/IQAunyvVHYKBS7EWWe0myHBnAThTpkYO6fSKg4iadOBJpKk?e=edVUEQ) |
 | 12/01<br>09:00–16:30<br>B207 會議室 | [版本控制與維運：試用意見的處理](lessons/12-trial-feedback.html)<br>[接續交付試用前的準備：同仁試用之後，讓每一次修正都能退回，並以三則意見為例，說明整理成整套規則、把警示移到做決定的位置，以及先實測確認原因再修改]{.desc} | [開啟投影片](https://1drv.ms/p/c/02708679a802899d/IQDVgN13z9ngRotLcg_wrTRyAddHo0Q341ttJNasfkk7_gU?e=bPzmqP) |
-| 12/08<br>11:00–14:00<br>一樓會議室 | Docker 容器化與課程總結<br>[執行環境的版本管理與容器化，並回顧十二次課程的做法]{.desc} | — |
+| 12/08<br>11:00–14:00<br>一樓會議室 | 舊專案實戰：預警系統的測試、重構與容器化<br>[以一套地震預警網頁系統示範維運：找回設計意圖、測試分層、效能量測、重構、持續整合與容器化，並回顧十二次課程的做法]{.desc} | — |
 :::
